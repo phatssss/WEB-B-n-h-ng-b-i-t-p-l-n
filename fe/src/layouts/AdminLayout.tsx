@@ -74,23 +74,12 @@ const AdminLayout: React.FC = () => {
             {sidebarOpen && <span className="font-medium">Trang chủ</span>}
           </NavLink>
 
-          {/* <NavLink
-            to="/admin"
-            end
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group ${
-                isActive
-                  ? "bg-indigo-50 text-indigo-600 font-semibold shadow-sm"
-                  : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
-              }`
-            }
-          >
-            <MdDashboard size={22} className={sidebarOpen ? "" : "mx-auto"} />
-            {sidebarOpen && <span className="font-medium">Dashboard</span>}
-          </NavLink> */}
-
           <div className="pt-4 pb-1">
-             {sidebarOpen && <p className="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Quản lý</p>}
+            {sidebarOpen && (
+              <p className="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                Quản lý
+              </p>
+            )}
           </div>
 
           <NavLink
@@ -127,10 +116,13 @@ const AdminLayout: React.FC = () => {
           <button
             onClick={handleLogout}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-red-50 hover:text-red-600 transition-all w-full group ${
-                !sidebarOpen && "justify-center"
+              !sidebarOpen && "justify-center"
             }`}
           >
-            <MdLogout size={22} className="group-hover:rotate-180 transition-transform duration-300" />
+            <MdLogout
+              size={22}
+              className="group-hover:rotate-180 transition-transform duration-300"
+            />
             {sidebarOpen && <span className="font-medium">Đăng xuất</span>}
           </button>
         </div>
@@ -167,7 +159,9 @@ const AdminLayout: React.FC = () => {
                     <MdPerson size={20} />
                   </div>
                   <div className="text-left hidden md:block">
-                    <p className="text-sm font-semibold text-gray-700">Admin User</p>
+                    <p className="text-sm font-semibold text-gray-700">
+                      Admin User
+                    </p>
                     <p className="text-xs text-gray-500">Super Admin</p>
                   </div>
                   <MdKeyboardArrowDown
@@ -181,21 +175,27 @@ const AdminLayout: React.FC = () => {
                 {/* User Dropdown */}
                 {userMenuOpen && (
                   <>
-                    <div 
-                        className="fixed inset-0 z-10" 
-                        onClick={() => setUserMenuOpen(false)}
+                    <div
+                      className="fixed inset-0 z-10"
+                      onClick={() => setUserMenuOpen(false)}
                     ></div>
                     <div className="absolute right-0 mt-2 w-56 bg-white border border-gray-100 rounded-2xl shadow-xl overflow-hidden z-20 animate-in fade-in slide-in-from-top-2 duration-200">
                       <div className="px-4 py-3 border-b border-gray-50 bg-gray-50/50">
-                        <p className="text-sm font-semibold text-gray-800">Admin User</p>
-                        <p className="text-xs text-gray-500">admin@example.com</p>
+                        <p className="text-sm font-semibold text-gray-800">
+                          Admin User
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          admin@example.com
+                        </p>
                       </div>
                       <a
                         href="#"
                         className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition-colors"
                       >
                         <MdPerson size={18} />
-                        <span className="text-sm font-medium">Thông tin tài khoản</span>
+                        <span className="text-sm font-medium">
+                          Thông tin tài khoản
+                        </span>
                       </a>
                       <button
                         onClick={handleLogout}
